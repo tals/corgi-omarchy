@@ -92,6 +92,11 @@ function bgRgb(c) {
 function mix(a, b, percentage) {
   return a.map((v, i) => Math.floor((v * (100 - Math.min(100, percentage)) + b[i] * Math.min(100, percentage) + 50) / 100));
 }
+var faded = { dark: [0, 0, 0], light: [255, 255, 255] };
+function fade(color) {
+  const [r, g, b] = colors.bg, light = r * 299 + g * 587 + b * 114 > 127500;
+  return mix(color, faded[light ? "light" : "dark"], 50);
+}
 
 class Style {
   constructor(value = {}) {
@@ -196,6 +201,7 @@ export {
   colors,
   contrast2 as contrast,
   derived,
+  fade,
   fg,
   fgRgb,
   keycap,
