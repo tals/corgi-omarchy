@@ -6,7 +6,7 @@
 set -eu
 
 base='https://corgi.computer'
-version='20261125T222541Z-2e4809551edb'
+version='20261202T034951Z-b9db429d8a14'
 root=${CORGI_INSTALL_ROOT:-$HOME/.local/share/corgi}
 bin=${CORGI_INSTALL_BIN:-$HOME/.local/bin/corgi}
 dir=$(dirname "$bin")
@@ -751,10 +751,10 @@ main() {
     *) printf '%s\n' "$(msg 'Usage: install.sh [uninstall | --no-omarchy]')" >&2; exit 2 ;;
   esac
   case "$(uname -s)-$(uname -m)" in
-    Darwin-arm64) target=macos-aarch64 platform='macOS arm64' expected='1196d7881282fcacfd72d6679f5074f55756635a5dd5a660bb00cf041cdf7526' size=105988192 ;;
-    Linux-x86_64) target=linux-x86_64 platform='Linux amd64' expected='ea1e67cf91282cda52deb3fdc6abc447a2a07f0b54334e717b0541d3e7f8bf80' size=142022832 ;;
+    Darwin-arm64) target=macos-aarch64 platform='macOS arm64' expected='8a853b85bebda046f8aea7794c23885bb06086f8077fce8970de3b567bed879a' size=106813792 ;;
+    Linux-x86_64) target=linux-x86_64 platform='Linux amd64' expected='1cf2fdb4573f0ec5efc9def0e58b06443807c20572c33e13d250e24a077d0dc5' size=142948528 ;;
     Linux-aarch64 | Linux-arm64)
-      target=linux-aarch64 platform='Linux arm64' expected='f54b934d20a988547191d84ba389da4c3a445e3983e2a46e56f22370dc6e4847' size=142068728 ;;
+      target=linux-aarch64 platform='Linux arm64' expected='4b03f3594b01e2c652586b7b56d60bcc293f8c77f6b5bbbf5e802f3c0cc1c56b' size=142986232 ;;
     *) printf '%s\n' "$(msg 'Corgi supports macOS arm64 and Linux amd64 and arm64.')" >&2; exit 1 ;;
   esac
   if [ -n "$live" ]; then

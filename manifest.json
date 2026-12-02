@@ -9,7 +9,7 @@
   "license": "MIT",
   "kinds": ["bar-widget"],
   "entryPoints": {
-    "barWidget": "qml-78d7c3d194b6/Widget.qml"
+    "barWidget": "qml-6a7e6167a3e7/Widget.qml"
   },
   "barWidget": {
     "displayName": "Corgi",
